@@ -1,12 +1,16 @@
-# ValuEdge — Stock Analysis, Screener & Portfolio Tracker for Claude
+# ValuEdge for Claude — Stock Analysis MCP, Intrinsic Value Screener & Portfolio Tracker
 
-A user-installable Claude plugin for **stock analysis, stock screening, intrinsic-value research, daily technical indicators, and authorized portfolio management**. This plugin adds focused Claude Skills to ValuEdge's existing, publicly listed remote MCP connector.
+**Research and compare stocks, screen for potentially undervalued companies, and review your own portfolio with Claude.** ValuEdge brings **stock valuation, DCF/fair-value estimates, margin of safety, fundamental analysis, daily technical indicators, and portfolio tracking** to supported Claude workflows using its remote Model Context Protocol (MCP) connector and task-focused Claude Skills. It does not execute brokerage trades.
+
+**Connect:** [ValuEdge in Claude Directory](https://claude.ai/directory/valuedge) · [Setup and account connection](https://valuedge.app/connect?utm_source=github&utm_medium=readme&utm_campaign=mcp_discovery&utm_content=valuedge-claude-plugin) · [Full MCP documentation](https://github.com/kkfir13/valuedge-mcp)
+
+The GitHub repository is a separate user-installable plugin package. Its publication status is **not** implied by the already-listed standalone Claude connector.
 
 - Official ValuEdge MCP endpoint: **https://valuedge.app/mcp**
 - Existing Claude connector: **https://claude.ai/directory/valuedge**
 - Documentation and ValuEdge account connection: **https://valuedge.app/connect**
 
-## What you can ask
+## Example prompts: what can ValuEdge do in Claude?
 
 | Intent | Example | Skills / MCP tools |
 | --- | --- | --- |
@@ -29,7 +33,7 @@ A user-installable Claude plugin for **stock analysis, stock screening, intrinsi
 3. Sign in to your own ValuEdge account using the normal OAuth flow **only** when using account-scoped or metered research tools. An eligible plan and available research allowance may be required. Do not share API keys or passwords.
 4. Ask natural-language research questions or invoke one of the eight skills.
 
-## Search and onboarding
+## Discovery, keywords and onboarding
 
 This plugin declares **40 targeted discovery keywords** in the manifest and maintains a **92-term audited editorial inventory** in [KEYWORDS.md](KEYWORDS.md) / [KEYWORDS.json](KEYWORDS.json). The separate files do not automatically index keywords for Claude; the manifest and public listing supply metadata. There is no guaranteed ranking impact.
 
@@ -40,6 +44,32 @@ Try the [starter prompts](STARTER-PROMPTS.md) to reach a real answer before conn
 Stock research is analytical. Some account tools can **change watchlist folders, tracked symbols or portfolio transaction records** only after the user explicitly requests and confirms the relevant action, subject to OAuth and plan restrictions. The integration does **not** place brokerage trades, send orders, move money or rebalance a brokerage account.
 
 No tokens, passwords, user data, remote scripts or install-time dependencies are bundled. The plugin references one HTTPS MCP endpoint.
+
+## Frequently asked questions
+
+### Can Claude analyze a stock's intrinsic value or DCF estimate?
+
+Yes, when the ValuEdge valuation tool is available for the ticker and your authorization. Request available fair value, margin of safety, model assumptions and source dates. Model values are estimates, not guaranteed targets; missing values must not be invented.
+
+### Can Claude screen for undervalued stocks?
+
+Yes, the \`screen_stocks\` tool can return a **bounded set of supported US-listed research candidates** using available filters. It is not an exhaustive full-market search, and OAuth, coverage and plan restrictions may apply.
+
+### Can Claude check my investment portfolio and dividend income?
+
+With your own ValuEdge OAuth connection, the supported portfolio and dividend tools can review available holdings, concentration, valuation coverage, and tracked dividend data. No brokerage connection is necessary for public stock research.
+
+### Can the ValuEdge Claude plugin buy or sell stocks?
+
+No. Permissioned tools can change eligible **manual ValuEdge records** or watchlists following a clear request and required confirmation. They do not send broker orders, rebalance brokerage accounts, or transfer funds.
+
+### Are the technical indicators live or intraday?
+
+No. Supported technical readings are daily/end-of-day observations with data-as-of dates where supplied.
+
+### Does this GitHub repo guarantee Claude directory publication?
+
+No. A plugin package must pass the relevant directory review separately. For the existing standalone connector, use [the published Claude directory link](https://claude.ai/directory/valuedge).
 
 ## Evidence and privacy
 
