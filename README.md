@@ -23,8 +23,19 @@ The GitHub repository is a separate user-installable plugin package. Its publica
 | Dividend tracker | "Show my tracked dividends and the dividend calendar." | `valuedge-dividend-research`; `get_dividend_calendar`, `get_my_dividend_tracker` |
 | Smart Alerts | "Which Smart Alerts changed for my holdings?" | `valuedge-smart-alerts`; `get_my_smart_alerts` |
 | Portfolio records | "Correct an entry in my portfolio transaction history." | `valuedge-portfolio-transactions`; authorized record-write tools |
+| Trading journal | "Review matched closed trades and realized P&L by currency, and flag missing cost basis." | `analyze_trading_performance`, `get_closed_trades` |
+| Backtesting with daily stock and ETF prices | "Preview a daily AAPL strategy and its costs before I confirm a backtest." | `preview_backtest`, `run_backtest`, `get_backtest_result`, `list_saved_backtests` |
+| Strategy research | "Explore supported strategy candidates and explain their validation evidence." | `discover_trading_strategies` |
 
 **Coverage is conditional.** Check each tool's current schema, authorization requirements, account quotas and data coverage. ValuEdge may withhold incomplete valuations or unsupported market data. Daily technical signals are not live intraday quotes.
+
+## Screening modes and Quant context
+
+The connected screener supports US valuation requests, independent US fundamental screening, and supported international exchanges or `GLOBAL`. Fundamental and international modes require an eligible Lite, Premium or Unlimited account; Free and signup Trial retain the existing US allowance. These modes have different coverage and result limits. [Review the screening modes](https://valuedge.app/connect/stock-screener-mcp#screening-modes).
+
+Eligible, supported research responses can include **ValuEdge Quant** scores for **Safety, Quality, Value, Growth and Momentum**, plus a weighted **Opportunity Score**. Include the returned score date and coverage; missing scores are unavailable evidence, not zero. This context can accompany supported valuation, fundamental, technical and comparison responses, and eligible screening, portfolio or watchlist rows. Availability depends on the response, security and account.
+
+Backtests use daily price history in the existing Research Lab. Review strategy rules, available history, commission and slippage before confirming a run. Strategy discovery is bounded and can return no qualifying candidate; historical simulations do not establish future outperformance. Account and Research Lab limits apply.
 
 ## Connect in Claude
 
@@ -35,7 +46,7 @@ The GitHub repository is a separate user-installable plugin package. Its publica
 
 ## Discovery, keywords and onboarding
 
-This plugin declares **40 targeted discovery keywords** in the manifest and maintains a **92-term audited editorial inventory** in [KEYWORDS.md](KEYWORDS.md) / [KEYWORDS.json](KEYWORDS.json). The separate files do not automatically index keywords for Claude; the manifest and public listing supply metadata. There is no guaranteed ranking impact.
+This plugin declares **40 targeted discovery keywords** in the manifest and maintains a **96-term editorial inventory** in [KEYWORDS.md](KEYWORDS.md) / [KEYWORDS.json](KEYWORDS.json). The separate files do not automatically index keywords for Claude; the manifest and public listing supply metadata. There is no guaranteed ranking impact.
 
 Try the [starter prompts](STARTER-PROMPTS.md) to reach a real answer before connecting a private portfolio. Technical and dividend data are subject to source availability and authorization.
 
@@ -53,7 +64,7 @@ Yes, when the ValuEdge valuation tool is available for the ticker and your autho
 
 ### Can Claude screen for undervalued stocks?
 
-Yes, the \`screen_stocks\` tool can return a **bounded set of supported US-listed research candidates** using available filters. It is not an exhaustive full-market search, and OAuth, coverage and plan restrictions may apply.
+Yes. The `screen_stocks` tool supports US valuation screening, independent US fundamental screening, and explicit supported international markets. Select the mode that matches the request and report the returned coverage and limits. OAuth and plan eligibility apply; none of the modes guarantees an exhaustive market scan.
 
 ### Can Claude check my investment portfolio and dividend income?
 

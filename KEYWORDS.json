@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
   "product": "ValuEdge main Claude Plugin",
-  "snapshot": "2026-11-12",
-  "source_note": "Derived from the Nov 10, 2026 ValuEdge ChatGPT audit: 243 unique candidates -> 66 core and 26 verification-dependent. These are editorial candidates, not measured Claude search volumes or rank guarantees.",
+  "snapshot": "2026-11-29",
+  "source_note": "Historical editorial shortlist: 92 terms from the November 10 audit (66 core and 26 conditional). The November 29 capability review adds four supported intent terms while retaining 40 active manifest keywords. These are editorial choices, not measured search volumes or ranking guarantees.",
   "counts": {
-    "audited_candidates": 92,
+    "audited_candidates": 96,
     "core": 66,
     "conditional": 26,
     "active_in_manifest": 40,
-    "remaining_for_testing": 52
+    "remaining_for_testing": 56,
+    "capability_update": 4
   },
   "active_manifest_keywords": [
     "ValuEdge",
@@ -23,19 +24,19 @@
     "value investing",
     "undervalued stocks",
     "fundamental analysis",
-    "stock fundamentals",
+    "ValuEdge Quant",
     "financial statements",
     "cash flow analysis",
     "valuation multiples",
     "stock screener",
-    "stock screening",
+    "international stock screener",
     "undervalued stock screener",
     "dividend stock screener",
     "stock comparison",
     "compare stocks",
     "portfolio tracker",
     "portfolio analysis",
-    "portfolio holdings",
+    "trading journal",
     "portfolio diversification",
     "asset allocation",
     "stock watchlist",
@@ -43,7 +44,7 @@
     "smart alerts",
     "stock alerts",
     "technical analysis",
-    "technical indicators",
+    "stock backtesting",
     "RSI",
     "moving averages",
     "dividend calendar",
@@ -151,6 +152,7 @@
   "not_currently_in_manifest": {
     "core": [
       "overvalued stocks",
+      "stock fundamentals",
       "financial analysis",
       "balance sheet analysis",
       "earnings analysis",
@@ -162,6 +164,7 @@
       "stocks",
       "stock market",
       "investing",
+      "stock screening",
       "fundamental stock screener",
       "value stock screener",
       "valuation screener",
@@ -175,6 +178,7 @@
       "investment portfolio",
       "stock portfolio",
       "portfolio management",
+      "portfolio holdings",
       "portfolio concentration",
       "portfolio sector allocation",
       "portfolio currency allocation",
@@ -188,6 +192,7 @@
       "portfolio tracker MCP"
     ],
     "conditional": [
+      "technical indicators",
       "stock momentum",
       "daily technical analysis",
       "SMA 20",
@@ -206,6 +211,12 @@
       "manual portfolio tracker"
     ]
   },
-  "conditional_caveat": "The main MCP source catalog includes stock technicals, dividend calendar/tracker, account watchlist and transaction tools. Individual tool availability, OAuth, data completeness and plan access still require live checks. ETF-specific search/analysis is not asserted in current manifest.",
-  "directory_indexing_caveat": "KEYWORDS.json and KEYWORDS.md are editorial review files. They are not automatically interpreted by Claude as SEO tags. Active terms are declared in .claude-plugin/plugin.json keywords; Anthropic does not document a guaranteed ranking boost from keyword counts."
+  "conditional_caveat": "The current main MCP catalog includes stock technicals, dividend tools, account tools, trading-journal review and backtesting on daily price history. Current source supports optional ValuEdge Quant enrichment. Tool availability, OAuth, plan eligibility, security coverage and actual returned data still apply. No claim that every client or response exposes every capability.",
+  "directory_indexing_caveat": "KEYWORDS.json and KEYWORDS.md are editorial review files. They are not automatically interpreted by Claude as SEO tags. Active terms are declared in .claude-plugin/plugin.json keywords; Anthropic does not document a guaranteed ranking boost from keyword counts.",
+  "capability_update_keywords": [
+    "ValuEdge Quant",
+    "international stock screener",
+    "trading journal",
+    "stock backtesting"
+  ]
 }

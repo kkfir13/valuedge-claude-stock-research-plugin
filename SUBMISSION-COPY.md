@@ -19,13 +19,13 @@ ValuEdge connects research and investment tracking to Claude. Research public co
 
 With your own ValuEdge authorization, review holdings, portfolio concentration, watchlists, Smart Alerts and tracked dividends. Additional write tools can update your ValuEdge watchlist or portfolio records **only when explicitly requested and confirmed**. There is no brokerage order execution or fund movement.
 
-The plugin packages eight task-specific Skills alongside the already published ValuEdge MCP connector. Research allowances and OAuth depend on the live tool and account plan. Results preserve data coverage, source dates and any withholding warnings; no investment outcome is guaranteed.
+The plugin packages eight task-specific Skills alongside the ValuEdge MCP connection. Its current catalog also exposes trading-journal review and historical strategy backtesting using daily price data. Supported responses can include available ValuEdge Quant scores; screening supports US valuation, independent US fundamental and supported international modes. Tool exposure, research allowances, OAuth and coverage depend on the client, account and request. Results preserve source dates and withholding warnings; no investment outcome is guaranteed.
 
 ## Categories and search intent
 
 Preferred category: **Financial services**. Secondary category if the portal offers it: **Data & analytics**.
 
-**40 active, natural-intent keywords** are declared in `.claude-plugin/plugin.json`; a separate auditable `KEYWORDS.md` / `KEYWORDS.json` tracks the complete prior 92-term shortlist (66 core + 26 verification-dependent). The inventory is NOT itself a directory search index, and the 92 terms are not all inserted into the live manifest. Active terms include stock analysis, intrinsic value, stock screener, portfolio tracker, fundamental analysis, technical analysis, dividend tracker and smart alerts.
+**40 discovery keywords** are declared in `.claude-plugin/plugin.json`. The separate `KEYWORDS.md` / `KEYWORDS.json` inventory retains the historical 92-term shortlist and adds four capability terms, for 96 in total. The inventory is not a directory search index, and only the 40 selected terms are in the repository manifest. Four overlapping phrases were replaced with ValuEdge Quant, international stock screener, trading journal and stock backtesting. The approved directory version and indexed metadata require separate verification.
 
 Key phrases also appear naturally in the skill descriptions: fair value, DCF, margin of safety, undervalued stocks, RSI, moving averages, portfolio risk, stock comparison, dividend calendar, Smart Alerts.
 
@@ -61,7 +61,7 @@ Test the actual installed plugin, its HTTPS MCP discovery, guest stock lookup, O
 
 ## Validator warnings (informational, not a reason to strip listing fields)
 
-In the 2026-11-12 developer portal screenshot, 7 checks passed; the validator warned about `documentationUrl`, `privacyPolicyUrl`, `supportUrl`, `termsOfServiceUrl` and `icon` because these are directory-only fields that some Claude Code validator versions do not recognize. **Keep them**: the Claude Plugin Directory reads these fields for the listing. Re-validate this version 1.2.0 after the merge; the screenshot only proves version 1.1.0 was accepted with non-blocking warnings.
+In the 2026-11-12 developer portal screenshot, 7 checks passed; the validator warned about `documentationUrl`, `privacyPolicyUrl`, `supportUrl`, `termsOfServiceUrl` and `icon` because these are directory-only fields that some Claude Code validator versions do not recognize. **Keep them**: the Claude Plugin Directory reads these fields for the listing. Re-validate version 1.2.1 after the metadata update; the screenshot only proves version 1.1.0 was accepted with non-blocking warnings.
 
 ## First-value starter prompts
 
