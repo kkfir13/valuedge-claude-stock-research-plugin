@@ -44,6 +44,10 @@ Backtests use daily price history in the existing Research Lab. Review strategy 
 3. Sign in to your own ValuEdge account using the normal OAuth flow **only** when using account-scoped or metered research tools. An eligible plan and available research allowance may be required. Do not share API keys or passwords.
 4. Ask natural-language research questions or invoke one of the eight skills.
 
+## Optional Claude Code feedback pilot
+
+Try the [opt-in feedback preview](extras/feedback-preview/README.md) to draft a minimal issue report after a significant ValuEdge tool failure. It does not affect the Claude web connector, and nothing is sent by the hook itself.
+
 ## Discovery, keywords and onboarding
 
 This plugin declares **40 targeted discovery keywords** in the manifest and maintains a **96-term editorial inventory** in [KEYWORDS.md](KEYWORDS.md) / [KEYWORDS.json](KEYWORDS.json). The separate files do not automatically index keywords for Claude; the manifest and public listing supply metadata. There is no guaranteed ranking impact.
