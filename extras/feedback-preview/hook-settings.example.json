@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["/absolute/path/to/valuedge-claude-stock-research-plugin/scripts/feedback-preview.mjs", "/absolute/path/to/private/valuedge-feedback-state"],
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}
