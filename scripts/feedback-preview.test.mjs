@@ -56,3 +56,11 @@ test("malformed oversized input and absent plugin data fail closed", () => {
     assert.deepEqual(readdirSync(dir), []);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test("Claude Code's flattened MCP error preserves the validated opportunity", () => {
+  const dir = mkdtempSync(join(tmpdir(), "ve-feedback-hook-"));
+  try {
+    const response = 'MCP tool failed: fixture timeout\n' + JSON.stringify(marker);
+    assert.match(run(dir, event([{ ...call, tool_response: response }])), /additionalContext/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
