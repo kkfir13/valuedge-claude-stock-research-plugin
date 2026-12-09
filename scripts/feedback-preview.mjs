@@ -31,8 +31,10 @@ function draftTool(input) {
     const response = call.tool_response;
     const parsed = typeof response === "string" ? parse(response) : response;
     const blocks = Array.isArray(parsed) ? parsed : parsed?.content;
-    if (markerIn(blocks, name) || (typeof response === "string" &&
-      markerIn([{ type: "text", text: response }], name))) return name;
+    if (markerIn(blocks, name)) return name;
+    // Claude Code flattens isError MCP content into a newline-delimited error string.
+    if (typeof response === "string" && response.length <= 64 * 1024 &&
+      markerIn(response.split("\n").map((text) => ({ type: "text", text })), name)) return name;
   }
 }
 
