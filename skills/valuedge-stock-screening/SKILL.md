@@ -5,7 +5,7 @@ description: Use ValuEdge's stock screener when the user wants to find undervalu
 
 # Stock screening with ValuEdge
 
-Use `screen_stocks` from the existing ValuEdge MCP connection when a user asks for candidate discovery or a stock screen. The endpoint is `https://valuedge.app/mcp`; never create a second account or request credentials.
+Use `screen_stocks` from the existing ValuEdge MCP connection when a user asks for candidate discovery or a stock screen. Use the declared ValuEdge connection and native sign-in where required. Do not ask for account credentials.
 
 ## Method
 
