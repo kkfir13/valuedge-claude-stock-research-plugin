@@ -1,7 +1,7 @@
 {
   "name": "valuedge-stock-research",
   "displayName": "ValuEdge — Stock Analysis, Screener & Portfolio Tracker",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Stock valuation, fundamentals, daily technical analysis, US and international screening, portfolio research, trading journals and historical strategy backtesting in Claude via ValuEdge. Includes available Quant context. OAuth, account limits and confirmation for writes apply; no brokerage trades.",
   "author": {
     "name": "ValuEdge"
